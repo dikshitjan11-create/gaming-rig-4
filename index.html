@@ -697,21 +697,18 @@ window.addEventListener("popstate", function(event) {
 
 <script>
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-            .then(registration => {
-                console.log(
-                    "Gaming-Rig service worker registered:",
-                    registration.scope
-                );
-            })
-            .catch(error => {
-                console.error(
-                    "Gaming-Rig service worker registration failed:",
-                    error
-                );
-            });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "/gaming-rig-4/service-worker.js",
+      { scope: "/gaming-rig-4/" }
+    )
+    .then(registration => {
+      console.log("Service Worker registered:", registration.scope);
+    })
+    .catch(error => {
+      console.error("Registration failed:", error);
     });
+  });
 }
 </script>
 
