@@ -1,10 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Gaming-Rig | Browser Gaming</title>
+
+<meta name="description" content="Gaming-Rig is a browser gaming website. Discover and play browser games in one place.">
+<meta name="theme-color" content="#e50914">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
 * {
@@ -162,7 +171,7 @@ nav a:hover {
     width: 100%;
 }
 
-/* PLAYER */
+/* GAME PLAYER */
 
 #playerPage {
     display: none;
@@ -510,7 +519,7 @@ function playGame(game) {
     window.scrollTo(0, 0);
 }
 
-/* OPTIMISED FLASH PLAYER */
+/* RUFFLE FLASH PLAYER */
 
 function loadFlashGame(url) {
 
@@ -525,11 +534,6 @@ function loadFlashGame(url) {
     try {
 
         const ruffle = window.RufflePlayer.newest();
-
-        /*
-        Configure before creating the player.
-        Low quality may reduce rendering work.
-        */
 
         window.RufflePlayer.config = {
             autoplay: "on",
@@ -626,23 +630,11 @@ function openOfficialGame() {
 
     if (!currentGame) return;
 
-    if (games[currentGame].type === "iframe") {
-
-        window.open(
-            games[currentGame].url,
-            "_blank",
-            "noopener"
-        );
-
-    } else {
-
-        window.open(
-            games[currentGame].url,
-            "_blank",
-            "noopener"
-        );
-
-    }
+    window.open(
+        games[currentGame].url,
+        "_blank",
+        "noopener"
+    );
 
 }
 
@@ -699,6 +691,28 @@ window.addEventListener("popstate", function(event) {
 
 });
 
+</script>
+
+<!-- PWA SERVICE WORKER -->
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registration => {
+                console.log(
+                    "Gaming-Rig service worker registered:",
+                    registration.scope
+                );
+            })
+            .catch(error => {
+                console.error(
+                    "Gaming-Rig service worker registration failed:",
+                    error
+                );
+            });
+    });
+}
 </script>
 
 </body>
