@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming-Rig | Browser Gaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    min-height: 75px;
+    background: #111;
+    border-bottom: 2px solid #e50914;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+    gap: 15px;
+}
+
+.logo {
+    color: #ff2525;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ff3030;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #180000, #080808 70%);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ff2525;
+}
+
+.hero p {
+    color: #bbb;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #e50914;
+    border: none;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #ff3030;
+}
+
+.games {
+    padding: 55px 7%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 25px;
+    border-left: 5px solid red;
+    padding-left: 12px;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    background: #171717;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    outline: none;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: red;
+}
+
+.game-image {
+    height: 145px;
+    background: linear-gradient(135deg, #330000, #111);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: bold;
+    color: #ff3333;
+}
+
+.game-info {
+    padding: 20px;
+}
+
+.game-info h3 {
+    margin-bottom: 10px;
+}
+
+.game-info p {
+    color: #aaa;
+    margin-bottom: 17px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.game-info button {
+    width: 100%;
+}
+
+/* GAME PLAYER */
+
+#playerPage {
+    display: none;
+    min-height: 85vh;
+    padding: 25px 15px 45px;
+    text-align: center;
+    background: #080808;
+}
+
+.player-heading {
+    margin: 15px 0 20px;
+}
+
+.player-heading h1 {
+    color: #ff3030;
+    margin-bottom: 8px;
+}
+
+.player-heading p {
+    color: #aaa;
+}
+
+/* Responsive 16:9 player */
+
+.game-frame {
+    width: 100%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 2px solid #ff3030;
+    border-radius: 12px;
+    background: #000;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.15);
+}
+
+.game-frame iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.secondary-btn {
+    background: #222;
+    border: 1px solid #555;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.secondary-btn:hover {
+    background: #e50914;
+    border-color: #e50914;
+}
+
+.game-warning {
+    color: #888;
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#about {
+    padding: 55px 7%;
+    background: #111;
+    text-align: center;
+}
+
+#about p {
+    color: #aaa;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    background: #080808;
+    border-top: 1px solid #222;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .games {
+        padding: 40px 18px;
+    }
+
+    #playerPage {
+        padding: 15px 8px 35px;
+    }
+
+    .game-frame {
+        border-radius: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+    <div class="logo">GAMING-RIG</div>
+
+    <nav>
+        <a href="#home" onclick="showHome()">Home</a>
+        <a href="#games" onclick="showHome()">Games</a>
+        <a href="#about" onclick="showHome()">About</a>
+    </nav>
+</header>
+
+<main id="homePage">
+
+<section class="hero" id="home">
+    <h1>LEVEL UP YOUR <span>GAMING</span></h1>
+    <p>Play exciting browser games directly on Gaming-Rig.</p>
+    <button class="btn" onclick="goToGames()">EXPLORE GAMES</button>
+</section>
+
+<section class="games" id="games">
+    <h2 class="section-title">OUR GAME LIBRARY</h2>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search games..."
+        oninput="searchGames()"
+    >
+
+    <div class="game-grid" id="gameGrid">
+
+        <!-- BLOXD.IO -->
+
+        <div class="game-card" data-name="bloxd bloxd.io">
+            <div class="game-image">BLOXD</div>
+
+            <div class="game-info">
+                <h3>Bloxd.io</h3>
+                <p>Explore worlds, build, and enjoy multiplayer browser gaming.</p>
+                <button class="btn" onclick="playGame('bloxd')">
+                    PLAY NOW
+                </button>
+            </div>
+        </div>
+
+        <!-- VOXIOM.IO -->
+
+        <div class="game-card" data-name="voxiom voxiom.io">
+            <div class="game-image">VOXIOM</div>
+
+            <div class="game-info">
+                <h3>Voxiom.io</h3>
+                <p>Explore a voxel-based multiplayer FPS browser game.</p>
+                <button class="btn" onclick="playGame('voxiom')">
+                    PLAY NOW
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">ABOUT GAMING-RIG</h2>
+    <p>
+        Gaming-Rig is a browser gaming website.
+        Discover and play games from one place.
+    </p>
+</section>
+
+</main>
+
+<!-- GAME PLAYER PAGE -->
+
+<section id="playerPage">
+
+    <div class="player-heading">
+        <h1 id="playerTitle">BLOXD.IO</h1>
+        <p>Enjoy your game on Gaming-Rig</p>
+    </div>
+
+    <div class="game-frame">
+        <iframe
+            id="gameFrame"
+            src="about:blank"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen
+            title="Browser game">
+        </iframe>
+    </div>
+
+    <div class="player-controls">
+        <button class="secondary-btn" onclick="goBack()">
+            ← BACK
+        </button>
+
+        <button class="secondary-btn" onclick="reloadGame()">
+            ↻ RELOAD
+        </button>
+
+        <button class="secondary-btn" onclick="fullscreenGame()">
+            ⛶ FULLSCREEN
+        </button>
+
+        <button class="secondary-btn" onclick="openOfficialGame()">
+            OPEN OFFICIAL GAME
+        </button>
+    </div>
+
+    <p class="game-warning">
+        If the game does not load inside the player, use Open Official Game.
+    </p>
+
+</section>
+
+<footer id="mainFooter">
+    © 2026 Gaming-Rig. All Rights Reserved.
+</footer>
+
+<script>
+
+/* GAME DATABASE */
+
+const games = {
+    bloxd: {
+        name: "BLOXD.IO",
+        url: "https://bloxd.io/"
+    },
+
+    voxiom: {
+        name: "VOXIOM.IO",
+        url: "https://voxiom.io/"
+    }
+};
+
+let currentGame = null;
+let gameOpen = false;
+
+const homePage = document.getElementById("homePage");
+const playerPage = document.getElementById("playerPage");
+const mainHeader = document.getElementById("mainHeader");
+const mainFooter = document.getElementById("mainFooter");
+const gameFrame = document.getElementById("gameFrame");
+
+/* OPEN SELECTED GAME */
+
+function playGame(game) {
+    if (!games[game]) return;
+
+    currentGame = game;
+    gameOpen = true;
+
+    document.getElementById("playerTitle").textContent =
+        games[game].name;
+
+    gameFrame.src = games[game].url;
+
+    homePage.style.display = "none";
+    mainHeader.style.display = "none";
+    mainFooter.style.display = "none";
+    playerPage.style.display = "block";
+
+    if (location.hash !== "#play") {
+        history.pushState(
+            { page: "play", game: game },
+            "",
+            "#play"
+        );
+    }
+
+    window.scrollTo(0, 0);
+}
+
+/* BACK TO HOME */
+
+function goBack() {
+    gameOpen = false;
+
+    playerPage.style.display = "none";
+    homePage.style.display = "block";
+    mainHeader.style.display = "flex";
+    mainFooter.style.display = "block";
+
+    gameFrame.src = "about:blank";
+
+    currentGame = null;
+
+    history.pushState(
+        { page: "home" },
+        "",
+        location.pathname
+    );
+
+    window.scrollTo(0, 0);
+}
+
+/* HOME NAVIGATION */
+
+function showHome() {
+    if (gameOpen) {
+        goBack();
+    }
+}
+
+/* RELOAD GAME */
+
+function reloadGame() {
+    if (currentGame && games[currentGame]) {
+        gameFrame.src = games[currentGame].url;
+    }
+}
+
+/* FULLSCREEN */
+
+function fullscreenGame() {
+    if (gameFrame.requestFullscreen) {
+        gameFrame.requestFullscreen();
+    }
+}
+
+/* OPEN OFFICIAL GAME IN SAME TAB */
+
+function openOfficialGame() {
+    if (currentGame && games[currentGame]) {
+        window.location.href = games[currentGame].url;
+    }
+}
+
+/* SCROLL TO GAMES */
+
+function goToGames() {
+    document.getElementById("games").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* SEARCH GAMES */
+
+function searchGames() {
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".game-card").forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+
+        card.style.display = name.includes(search)
+            ? "block"
+            : "none";
+    });
+}
+
+/* BROWSER BACK / FORWARD */
+
+window.addEventListener("popstate", function(event) {
+    if (location.hash === "#play" && event.state?.game) {
+        const game = event.state.game;
+
+        currentGame = null;
+        playGame(game);
+    } else {
+        gameOpen = false;
+        currentGame = null;
+
+        playerPage.style.display = "none";
+        homePage.style.display = "block";
+        mainHeader.style.display = "flex";
+        mainFooter.style.display = "block";
+    }
+});
+
+</script>
+
+</body>
+</html>
