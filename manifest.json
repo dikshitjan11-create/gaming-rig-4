@@ -1,0 +1,26 @@
+{
+  "name": "Gaming-Rig",
+  "short_name": "Gaming-Rig",
+  "id": "/gaming-rig-4/",
+  "start_url": "/gaming-rig-4/",
+  "scope": "/gaming-rig-4/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080808",
+  "theme_color": "#e50914",
+  "description": "Play browser games on Gaming-Rig.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
