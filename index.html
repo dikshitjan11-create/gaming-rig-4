@@ -1,3 +1,4 @@
+\
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,6 +91,12 @@ nav a:hover {
 
 .btn:hover {
     background: #ff3030;
+}
+
+.download-btn {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 12px;
 }
 
 .games {
@@ -322,7 +329,13 @@ footer {
 <section class="hero" id="home">
     <h1>LEVEL UP YOUR <span>GAMING</span></h1>
     <p>Play exciting browser games directly on Gaming-Rig.</p>
+
     <button class="btn" onclick="goToGames()">EXPLORE GAMES</button>
+
+    <!-- DOWNLOAD APP BUTTON -->
+    <a href="./downloads.html" class="btn download-btn">
+        DOWNLOAD GAMING-RIG APP
+    </a>
 </section>
 
 <section class="games" id="games">
