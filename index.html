@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,8 +296,7 @@ footer{text-align:center;padding:22px 14px;color:var(--muted);font-size:11px;bor
   </section>
 
   <section class="featured-wrap" aria-label="Featured game">
-    <div class="featured">
-      <div>
+    <div class="featured">      <div>
         <div class="featured-label">★ FEATURED GAME</div>
         <h2>Bloxd.io</h2>
         <p>Jump into a block-style multiplayer world. Your featured game is ready from the Gaming-Rig library.</p>
@@ -588,7 +587,10 @@ async function signUp() {
   const {data, error} = await supabaseClient.auth.signUp({
     email,
     password,
-    options: {data: {username}}
+    options: {
+      data: {username},
+      emailRedirectTo: "https://dikshitjan11-create.github.io/gaming-rig-4/"
+    }
   });
 
   if (error) {
@@ -743,9 +745,7 @@ async function saveCloudBackup() {
     console.warn("Cloud backup failed:", error.message);
     setAuthMessage("Cloud sync issue: " + error.message);
   }
-}
-
-/* CHECK EXISTING LOGIN */
+}/* CHECK EXISTING LOGIN */
 if (supabaseClient) {
   supabaseClient.auth.getSession().then(async ({data,error}) => {
     if (error) console.warn("Session check failed:", error.message);
