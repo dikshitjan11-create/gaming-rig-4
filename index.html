@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,7 +296,8 @@ footer{text-align:center;padding:22px 14px;color:var(--muted);font-size:11px;bor
   </section>
 
   <section class="featured-wrap" aria-label="Featured game">
-    <div class="featured">      <div>
+    <div class="featured">
+      <div>
         <div class="featured-label">★ FEATURED GAME</div>
         <h2>Bloxd.io</h2>
         <p>Jump into a block-style multiplayer world. Your featured game is ready from the Gaming-Rig library.</p>
@@ -587,10 +588,7 @@ async function signUp() {
   const {data, error} = await supabaseClient.auth.signUp({
     email,
     password,
-    options: {
-      data: {username},
-      emailRedirectTo: "https://dikshitjan11-create.github.io/gaming-rig-4/"
-    }
+    options: {data: {username}}
   });
 
   if (error) {
@@ -745,7 +743,9 @@ async function saveCloudBackup() {
     console.warn("Cloud backup failed:", error.message);
     setAuthMessage("Cloud sync issue: " + error.message);
   }
-}/* CHECK EXISTING LOGIN */
+}
+
+/* CHECK EXISTING LOGIN */
 if (supabaseClient) {
   supabaseClient.auth.getSession().then(async ({data,error}) => {
     if (error) console.warn("Session check failed:", error.message);
@@ -979,6 +979,7 @@ function playGame(gameId, addHistory = true) {
   mainHeader.style.display = "none";
   mainFooter.style.display = "none";
   playerPage.style.display = "block";
+  if (window.grApplyPlayerSettings) window.grApplyPlayerSettings();
 
   if (game.type === "flash") {
     loadFlashGame(game.url);
@@ -1107,6 +1108,7 @@ window.addEventListener("popstate", event => {
 /* POINTER LOCK SHORTCUT */
 document.addEventListener("keydown", event => {
   if (event.code !== "Backquote" || !currentGame || !currentPlayer) return;
+  if (window.grSettingsPointerShortcutEnabled && !window.grSettingsPointerShortcutEnabled()) return;
 
   if (document.pointerLockElement) {
     document.exitPointerLock();
@@ -1160,5 +1162,94 @@ window.addEventListener("load", () => {
   }
 });
 </script>
+
+<style>
+/* GAMING-RIG SETTINGS PANEL */
+.settings-trigger{background:var(--surface);color:var(--text);border:1px solid var(--accent);padding:8px 12px;border-radius:8px;font-size:11px;font-weight:800}
+.settings-trigger:hover{color:var(--accent)}
+.settings-backdrop{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:14px}
+.settings-backdrop.open{display:flex}
+.settings-panel{width:min(100%,520px);max-height:88vh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:14px;padding:19px;box-shadow:0 0 25px var(--glow)}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.settings-head h2{font-size:21px}.settings-close{background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:7px 10px;border-radius:7px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.settings-item{padding:11px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;min-width:0}
+.settings-item label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:6px}
+.settings-item select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px}
+.settings-item input[type=range]{width:100%;accent-color:var(--accent)}
+.settings-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);padding:10px 2px}
+.settings-check input{accent-color:var(--accent)}
+.settings-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.5}
+.settings-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
+.settings-status{font-size:11px;color:var(--accent);min-height:16px;margin-top:9px}
+body.gr-lightweight *,body.gr-lightweight *:before,body.gr-lightweight *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important;box-shadow:none!important}
+@media(max-width:480px){.settings-grid{grid-template-columns:1fr}.settings-panel{padding:14px}}
+</style>
+
+<div class="settings-backdrop" id="grSettingsBackdrop" onclick="grCloseSettingsFromBackdrop(event)">
+ <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="grSettingsTitle">
+  <div class="settings-head"><h2 id="grSettingsTitle">⚙ Gaming-Rig Settings</h2><button class="settings-close" type="button" onclick="grCloseSettings()">CLOSE ✕</button></div>
+  <div class="settings-grid">
+   <div class="settings-item"><label for="grTheme">COLOUR THEME</label><select id="grTheme"><option value="purple">Purple Neon</option><option value="red">Red</option><option value="blue">Blue</option><option value="green">Green</option></select></div>
+   <div class="settings-item"><label for="grRatio">PLAYER RATIO</label><select id="grRatio"><option value="16/9">16:9 Widescreen</option><option value="4/3">4:3 Classic</option><option value="16/10">16:10</option></select></div>
+   <div class="settings-item"><label for="grWidth">PLAYER WIDTH</label><select id="grWidth"><option value="100%">100% · Full</option><option value="85%">85% · Wide</option><option value="70%">70% · Compact</option></select></div>
+   <div class="settings-item"><label for="grClarity">DISPLAY CLARITY</label><select id="grClarity"><option value="standard">Standard</option><option value="sharp">Sharp edges</option><option value="smooth">Smooth</option></select></div>
+  </div>
+  <label class="settings-check"><input id="grLightweight" type="checkbox"> Lightweight mode (reduce visual effects)</label>
+  <label class="settings-check"><input id="grAnimations" type="checkbox"> Enable interface animations</label>
+  <label class="settings-check"><input id="grPointerShortcut" type="checkbox" checked> Enable ~ pointer-lock shortcut where supported</label>
+  <div class="settings-item"><label for="grVolume">PLAYER AUDIO LEVEL · <span id="grVolumeValue">100%</span></label><input id="grVolume" type="range" min="0" max="100" value="100"><p class="settings-note">This adjusts compatible embedded players only. External games inside cross-origin frames control their own sound.</p></div>
+  <p class="settings-note">Display clarity changes the player presentation only. The graphics quality inside Bloxd.io and Voxiom.io must be changed using each game's own settings.</p>
+  <div class="settings-actions"><button class="btn secondary" type="button" onclick="grResetSettings()">RESET</button><button class="btn" type="button" onclick="grCloseSettings()">DONE</button></div>
+  <p class="settings-status" id="grSettingsStatus" role="status"></p>
+ </section>
+</div>
+
+<script>
+/* SETTINGS: stored locally on this device */
+(function(){
+ 'use strict';
+ const defaults={theme:'purple',ratio:'16/9',width:'100%',clarity:'standard',lightweight:false,animations:true,pointerShortcut:true,volume:100};
+ let prefs;
+ try{prefs={...defaults,...JSON.parse(localStorage.getItem('grDisplaySettings')||'{}')}}catch(e){prefs={...defaults}}
+ const $=id=>document.getElementById(id);
+ function save(){try{localStorage.setItem('grDisplaySettings',JSON.stringify(prefs))}catch(e){}}
+ function apply(){
+  document.documentElement.dataset.theme=prefs.theme==='purple'?'':prefs.theme;
+  const theme=$('themeSelect');if(theme)theme.value=prefs.theme;
+  document.body.classList.toggle('gr-lightweight',!!prefs.lightweight||!prefs.animations);
+  const frame=$('gameFrame');
+  if(frame){frame.style.aspectRatio=prefs.ratio;frame.style.width=prefs.width;frame.style.maxWidth='1100px';
+   frame.style.imageRendering=prefs.clarity==='sharp'?'pixelated':prefs.clarity==='smooth'?'auto':'auto';
+   frame.style.filter=prefs.clarity==='smooth'?'saturate(1.03)':'none';}
+  const volume=$('grVolume');if(volume)volume.value=prefs.volume;
+  const volumeValue=$('grVolumeValue');if(volumeValue)volumeValue.textContent=prefs.volume+'%';
+ }
+ function sync(){['theme','ratio','width','clarity'].forEach(k=>{$('gr'+k.charAt(0).toUpperCase()+k.slice(1)).value=prefs[k]});
+  $('grLightweight').checked=prefs.lightweight;$('grAnimations').checked=prefs.animations;$('grPointerShortcut').checked=prefs.pointerShortcut;$('grVolume').value=prefs.volume;$('grVolumeValue').textContent=prefs.volume+'%';}
+ window.grOpenSettings=function(){sync();$('grSettingsBackdrop').classList.add('open');document.body.style.overflow='hidden'};
+ window.grCloseSettings=function(){$('grSettingsBackdrop').classList.remove('open');document.body.style.overflow=''};
+ window.grCloseSettingsFromBackdrop=function(e){if(e.target.id==='grSettingsBackdrop')grCloseSettings()};
+ window.grResetSettings=function(){prefs={...defaults};save();sync();apply();$('grSettingsStatus').textContent='Settings reset to defaults.'};
+ function changed(key,value){prefs[key]=value;save();apply();$('grSettingsStatus').textContent='Settings saved on this device.'}
+ document.addEventListener('DOMContentLoaded',function(){
+  const account=$('accountButton');
+  if(account&&!$('grSettingsButton')){const b=document.createElement('button');b.type='button';b.id='grSettingsButton';b.className='settings-trigger';b.textContent='⚙ SETTINGS';b.addEventListener('click',grOpenSettings);account.insertAdjacentElement('afterend',b)}
+  sync();apply();
+  $('grTheme').addEventListener('change',e=>{changed('theme',e.target.value);if(typeof applyTheme==='function')applyTheme(e.target.value)});
+  $('grRatio').addEventListener('change',e=>changed('ratio',e.target.value));
+  $('grWidth').addEventListener('change',e=>changed('width',e.target.value));
+  $('grClarity').addEventListener('change',e=>changed('clarity',e.target.value));
+  $('grLightweight').addEventListener('change',e=>changed('lightweight',e.target.checked));
+  $('grAnimations').addEventListener('change',e=>changed('animations',e.target.checked));
+  $('grPointerShortcut').addEventListener('change',e=>changed('pointerShortcut',e.target.checked));
+  $('grVolume').addEventListener('input',e=>changed('volume',Number(e.target.value)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('grSettingsBackdrop').classList.contains('open'))grCloseSettings()});
+ });
+ window.grSettingsPointerShortcutEnabled=function(){return prefs.pointerShortcut};
+ window.grApplyPlayerSettings=apply;
+})();
+</script>
+
 </body>
 </html>
