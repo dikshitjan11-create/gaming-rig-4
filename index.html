@@ -6,9 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Gaming-Rig | Browser Gaming</title>
-
-<meta name="description" content="Gaming-Rig is a browser gaming website. Discover and play browser games in one place.">
-<meta name="theme-color" content="#e50914">
+<meta name="description" content="Gaming-Rig - Play exciting browser games in one place.">
+<meta name="theme-color" content="#b66aff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 
@@ -17,536 +16,854 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* ==============================
+   GAMING-RIG THEME VARIABLES
+============================== */
 
 :root {
-    --accent: #e50914;
-    --accent-light: #ff3030;
-    --accent-glow: rgba(255, 0, 0, .12);
-    --background: #080808;
-    --surface: #111;
-    --card: #151515;
-    --text: #fff;
-    --muted: #aaa;
+    --bg: #100a18;
+    --surface: #1b1228;
+    --surface2: #281a38;
+    --text: #faf5ff;
+    --muted: #b7a9c8;
+    --accent: #b66aff;
+    --accent2: #7833bd;
+    --border: #443052;
+    --hero: #241039;
+    --glow: rgba(182,106,255,.25);
 }
 
-body[data-theme="blue"] {
-    --accent: #087cf0;
-    --accent-light: #36a0ff;
-    --accent-glow: rgba(0, 120, 255, .15);
+[data-theme="red"] {
+    --bg:#080a0f;
+    --surface:#11151e;
+    --surface2:#181e29;
+    --text:#f4f6fa;
+    --muted:#9ba5b5;
+    --accent:#ff303e;
+    --accent2:#b50920;
+    --border:#28303d;
+    --hero:#180b13;
+    --glow:rgba(255,48,62,.25);
 }
 
-body[data-theme="purple"] {
-    --accent: #8b35e9;
-    --accent-light: #b66aff;
-    --accent-glow: rgba(139, 53, 233, .15);
+[data-theme="blue"] {
+    --bg:#080d18;
+    --surface:#101a2b;
+    --surface2:#18263b;
+    --text:#f2f7ff;
+    --muted:#a0b0c8;
+    --accent:#3997ff;
+    --accent2:#1764c4;
+    --border:#263d5c;
+    --hero:#0b1b35;
+    --glow:rgba(57,151,255,.25);
 }
 
-body[data-theme="green"] {
-    --accent: #0aaf62;
-    --accent-light: #35dc8c;
-    --accent-glow: rgba(10, 175, 98, .15);
+[data-theme="purple"] {
+    --bg:#100a18;
+    --surface:#1b1228;
+    --surface2:#281a38;
+    --text:#faf5ff;
+    --muted:#b7a9c8;
+    --accent:#b66aff;
+    --accent2:#7833bd;
+    --border:#443052;
+    --hero:#241039;
+    --glow:rgba(182,106,255,.25);
+}
+
+[data-theme="green"] {
+    --bg:#08110e;
+    --surface:#111d18;
+    --surface2:#192b22;
+    --text:#f1fff7;
+    --muted:#a0b9aa;
+    --accent:#30d68a;
+    --accent2:#168454;
+    --border:#284739;
+    --hero:#0c281b;
+    --glow:rgba(48,214,138,.25);
+}
+
+/* ==============================
+   BASIC PAGE
+============================== */
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
 }
 
 body {
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, sans-serif;
-    transition: background .2s, color .2s;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial, sans-serif;
+    transition:background .2s, color .2s;
 }
 
+button, input {
+    font-family:inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
 header {
-    min-height: 75px;
-    background: var(--surface);
-    border-bottom: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 15px 7%;
-    gap: 15px;
-    flex-wrap: wrap;
+    min-height:76px;
+    background:var(--surface);
+    border-bottom:2px solid var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 7%;
+    gap:18px;
+    position:relative;
+    z-index:10;
 }
 
 .logo {
-    color: var(--accent-light);
-    font-size: 27px;
-    font-weight: bold;
+    color:var(--text);
+    font-size:26px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo span {
+    color:var(--accent);
 }
 
 nav {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:23px;
 }
 
 nav a {
-    color: var(--text);
-    text-decoration: none;
-    font-weight: bold;
+    color:var(--text);
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
 }
 
 nav a:hover {
-    color: var(--accent-light);
+    color:var(--accent);
 }
 
-.theme-select {
-    background: #222;
-    color: white;
-    border: 1px solid var(--accent);
-    border-radius: 5px;
-    padding: 9px;
-    cursor: pointer;
-    font-weight: bold;
-    max-width: 130px;
+/* ==============================
+   THEME MENU
+============================== */
+
+.theme-area {
+    position:relative;
 }
+
+.theme-button {
+    background:var(--surface2);
+    border:1px solid var(--accent);
+    color:var(--text);
+    padding:11px 15px;
+    border-radius:7px;
+    font-weight:bold;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.theme-button:hover {
+    background:var(--accent2);
+}
+
+.theme-menu {
+    display:none;
+    position:absolute;
+    top:48px;
+    right:0;
+    width:175px;
+    padding:8px;
+    background:var(--surface);
+    border:1px solid var(--accent);
+    border-radius:9px;
+    box-shadow:0 5px 25px var(--glow);
+}
+
+.theme-menu.open {
+    display:block;
+}
+
+.theme-option {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    background:transparent;
+    color:var(--text);
+    border:0;
+    padding:11px;
+    text-align:left;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.theme-option:hover {
+    background:var(--surface2);
+}
+
+.theme-dot {
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    display:inline-block;
+}
+
+.red-dot {background:#ff303e;}
+.blue-dot {background:#3997ff;}
+.purple-dot {background:#b66aff;}
+.green-dot {background:#30d68a;}
+
+/* ==============================
+   HERO
+============================== */
 
 .hero {
-    text-align: center;
-    padding: 85px 20px;
-    background: linear-gradient(135deg, var(--accent-glow), #080808 70%);
+    min-height:390px;
+    padding:75px 8%;
+    background:
+        radial-gradient(ellipse at 80% 50%,var(--glow),transparent 45%),
+        linear-gradient(120deg,var(--hero),var(--bg) 75%);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+    overflow:hidden;
+}
+
+.hero-content {
+    max-width:650px;
+}
+
+.hero-small {
+    color:var(--accent);
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:15px;
 }
 
 .hero h1 {
-    font-size: clamp(35px, 6vw, 65px);
-    margin-bottom: 15px;
+    font-size:clamp(39px,6vw,70px);
+    line-height:1.08;
+    font-weight:900;
+    margin-bottom:18px;
 }
 
 .hero h1 span {
-    color: var(--accent-light);
+    color:var(--accent);
 }
 
 .hero p {
-    color: #bbb;
-    font-size: 17px;
-    margin-bottom: 25px;
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.6;
+    margin-bottom:25px;
+}
+
+.hero-art {
+    width:270px;
+    height:230px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid var(--accent);
+    border-radius:35px;
+    background:var(--surface);
+    box-shadow:0 0 35px var(--glow);
+    transform:rotate(-5deg);
+}
+
+.hero-art span {
+    font-size:125px;
+    filter:drop-shadow(0 0 15px var(--glow));
 }
 
 .btn {
-    background: var(--accent);
-    border: none;
-    color: white;
-    padding: 13px 25px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
+    display:inline-block;
+    background:var(--accent2);
+    border:1px solid var(--accent);
+    color:white;
+    padding:14px 23px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .15s;
 }
 
 .btn:hover {
-    background: var(--accent-light);
+    background:var(--accent);
 }
 
 .download-btn {
-    display: inline-block;
-    text-decoration: none;
-    margin-top: 12px;
+    margin-left:10px;
 }
 
+/* ==============================
+   GAME LIBRARY
+============================== */
+
 .games {
-    padding: 55px 7%;
+    padding:55px 7%;
 }
 
 .section-title {
-    font-size: 30px;
-    margin-bottom: 25px;
-    border-left: 5px solid var(--accent);
-    padding-left: 12px;
+    font-size:27px;
+    margin-bottom:25px;
+    border-left:5px solid var(--accent);
+    padding-left:13px;
 }
 
 .search-box {
-    width: 100%;
-    max-width: 450px;
-    padding: 13px;
-    background: #171717;
-    border: 1px solid #444;
-    color: white;
-    border-radius: 5px;
-    margin-bottom: 30px;
-    outline: none;
+    width:100%;
+    max-width:450px;
+    padding:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:6px;
+    margin-bottom:30px;
+    outline:none;
 }
 
 .search-box:focus {
-    border-color: var(--accent);
+    border-color:var(--accent);
 }
 
 .game-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 25px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:23px;
 }
 
 .game-card {
-    background: var(--card);
-    border: 1px solid #333;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: .2s;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:hidden;
+    transition:border-color .15s, transform .15s;
 }
 
 .game-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
+    transform:translateY(-3px);
+    border-color:var(--accent);
 }
 
 .game-image {
-    height: 145px;
-    background: linear-gradient(135deg, var(--accent-glow), #111);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 35px;
-    font-weight: bold;
-    color: var(--accent-light);
-    overflow: hidden;
+    height:155px;
+    background:
+        radial-gradient(circle at center,var(--glow),transparent 65%),
+        var(--surface2);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--accent);
+    font-size:36px;
+    font-weight:900;
+    overflow:hidden;
 }
 
 .game-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .game-info {
-    padding: 20px;
+    padding:19px;
 }
 
 .game-info h3 {
-    margin-bottom: 10px;
+    margin-bottom:10px;
+    font-size:19px;
 }
 
 .game-info p {
-    color: var(--muted);
-    margin-bottom: 17px;
-    font-size: 14px;
-    line-height: 1.5;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.5;
+    min-height:43px;
+    margin-bottom:17px;
 }
 
 .game-info button {
-    width: 100%;
+    width:100%;
 }
 
-/* GAME PLAYER */
-
-#playerPage {
-    display: none;
-    min-height: 85vh;
-    padding: 20px 15px 35px;
-    text-align: center;
-    background: var(--background);
-}
-
-.player-heading {
-    margin: 10px 0 15px;
-}
-
-.player-heading h1 {
-    color: var(--accent-light);
-    margin-bottom: 8px;
-}
-
-.player-heading p {
-    color: var(--muted);
-}
-
-.player-theme {
-    margin-top: 12px;
-}
-
-/* RESPONSIVE GAME FRAME */
-
-.game-frame {
-    width: 100%;
-    max-width: 1100px;
-    height: min(56.25vw, 65vh, 620px);
-    min-height: 160px;
-    margin: 15px auto;
-    overflow: hidden;
-    border: 2px solid var(--accent);
-    border-radius: 12px;
-    background: #000;
-    box-shadow: 0 0 15px var(--accent-glow);
-    transition: height .15s ease, border-color .2s;
-}
-
-.game-frame iframe {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: none;
-}
-
-.game-frame ruffle-player {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.player-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.secondary-btn {
-    background: #222;
-    border: 1px solid #555;
-    color: white;
-    padding: 12px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.secondary-btn:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-}
-
-.game-warning {
-    color: #888;
-    margin-top: 18px;
-    font-size: 13px;
-    line-height: 1.5;
-}
+/* ==============================
+   ABOUT
+============================== */
 
 #about {
-    padding: 55px 7%;
-    background: var(--surface);
-    text-align: center;
+    padding:55px 7%;
+    background:var(--surface);
+    text-align:center;
+    border-top:1px solid var(--border);
+}
+
+#about .section-title {
+    display:inline-block;
+    text-align:left;
 }
 
 #about p {
-    color: var(--muted);
-    margin-top: 15px;
-    line-height: 1.6;
+    color:var(--muted);
+    line-height:1.7;
+    margin-top:10px;
 }
+
+/* ==============================
+   GAME PLAYER
+============================== */
+
+#playerPage {
+    display:none;
+    min-height:85vh;
+    padding:25px 15px 45px;
+    text-align:center;
+    background:var(--bg);
+}
+
+.player-heading {
+    margin:15px 0 20px;
+}
+
+.player-heading h1 {
+    color:var(--accent);
+    margin-bottom:8px;
+}
+
+.player-heading p {
+    color:var(--muted);
+}
+
+.game-frame {
+    width:min(100%,1100px);
+    aspect-ratio:16 / 9;
+    height:auto;
+    position:relative;
+    margin:20px auto;
+    overflow:hidden;
+    border:2px solid var(--accent);
+    border-radius:9px;
+    background:#000;
+    box-shadow:0 0 18px var(--glow);
+}
+
+.game-frame iframe,
+.game-frame ruffle-player {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    border:none;
+}
+
+.player-controls {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.secondary-btn {
+    background:var(--surface2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 17px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.secondary-btn:hover {
+    background:var(--accent2);
+    border-color:var(--accent);
+}
+
+.game-warning {
+    color:var(--muted);
+    margin-top:18px;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.cursor-status {
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 12px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
 
 footer {
-    padding: 25px;
-    text-align: center;
-    color: #777;
-    background: var(--background);
-    border-top: 1px solid #222;
+    padding:25px;
+    text-align:center;
+    color:var(--muted);
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    font-size:13px;
 }
 
-/* SMALL WINDOW AND MOBILE SUPPORT */
+/* ==============================
+   RESPONSIVE
+============================== */
 
-@media (max-width: 600px) {
+@media(max-width:800px) {
     header {
-        padding: 15px;
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        font-size: 21px;
+        padding:15px 4%;
+        flex-wrap:wrap;
     }
 
     nav {
-        gap: 10px;
-    }
-
-    nav a {
-        font-size: 13px;
+        gap:13px;
     }
 
     .hero {
-        padding: 65px 15px;
+        padding:60px 6%;
+    }
+
+    .hero-art {
+        width:190px;
+        height:180px;
+    }
+
+    .hero-art span {
+        font-size:90px;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content:center;
+    }
+
+    .logo {
+        width:100%;
+        text-align:center;
+        font-size:23px;
+    }
+
+    nav {
+        justify-content:center;
+        gap:12px;
+    }
+
+    nav a {
+        font-size:12px;
+    }
+
+    .hero {
+        min-height:unset;
+        padding:55px 20px;
+        text-align:center;
+        flex-direction:column;
+    }
+
+    .hero-art {
+        width:150px;
+        height:130px;
+    }
+
+    .hero-art span {
+        font-size:70px;
+    }
+
+    .hero h1 {
+        font-size:40px;
+    }
+
+    .download-btn {
+        margin:10px 0 0;
     }
 
     .games {
-        padding: 40px 18px;
+        padding:40px 18px;
     }
 
     #playerPage {
-        padding: 12px 8px 25px;
+        padding:15px 8px 35px;
     }
 
     .game-frame {
-        height: min(56.25vw, 55vh);
-        min-height: 150px;
-        border-radius: 6px;
-    }
-
-    .secondary-btn {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-}
-
-/* SHORT WINDOW */
-
-@media (max-height: 500px) {
-    #playerPage {
-        padding-top: 5px;
-    }
-
-    .player-heading {
-        margin: 5px 0;
-    }
-
-    .player-heading h1 {
-        font-size: 20px;
-    }
-
-    .player-heading p {
-        display: none;
-    }
-
-    .game-frame {
-        height: 55vh;
-        min-height: 120px;
-        margin: 8px auto;
+        border-radius:5px;
     }
 
     .player-controls {
-        margin-top: 8px;
+        gap:8px;
+    }
+
+    .secondary-btn {
+        padding:10px 12px;
+        font-size:12px;
     }
 }
+
 </style>
 </head>
 
-<body data-theme="red">
+<body>
+
+<!-- ==============================
+     HEADER
+============================== -->
 
 <header id="mainHeader">
-    <div class="logo">GAMING-RIG</div>
+
+    <div class="logo">🎮 GAMING-<span>RIG</span></div>
 
     <nav>
-        <a href="#home" onclick="showHome()">Home</a>
-        <a href="#games" onclick="showHome()">Games</a>
-        <a href="#papas" onclick="showHome()">Papa's Games</a>
-        <a href="#about" onclick="showHome()">About</a>
-
-        <select class="theme-select" id="themeSelect"
-                onchange="setTheme(this.value)" aria-label="Choose theme">
-            <option value="red">Red Theme</option>
-            <option value="blue">Blue Theme</option>
-            <option value="purple">Purple Theme</option>
-            <option value="green">Green Theme</option>
-        </select>
+        <a href="#home" onclick="showHome()">HOME</a>
+        <a href="#games" onclick="showHome()">GAMES</a>
+        <a href="#papas" onclick="showHome()">PAPA'S GAMES</a>
+        <a href="#about" onclick="showHome()">ABOUT</a>
     </nav>
+
+    <div class="theme-area">
+        <button class="theme-button" id="themeButton"
+                onclick="toggleThemeMenu()">
+            🎨 THEME ▾
+        </button>
+
+        <div class="theme-menu" id="themeMenu">
+            <button class="theme-option" onclick="applyTheme('red')">
+                <span class="theme-dot red-dot"></span> Red Theme
+            </button>
+
+            <button class="theme-option" onclick="applyTheme('blue')">
+                <span class="theme-dot blue-dot"></span> Blue Theme
+            </button>
+
+            <button class="theme-option" onclick="applyTheme('purple')">
+                <span class="theme-dot purple-dot"></span> Purple Theme
+            </button>
+
+            <button class="theme-option" onclick="applyTheme('green')">
+                <span class="theme-dot green-dot"></span> Green Theme
+            </button>
+        </div>
+    </div>
+
 </header>
+
+<!-- ==============================
+     HOME PAGE
+============================== -->
 
 <main id="homePage">
 
-<section class="hero" id="home">
-    <h1>LEVEL UP YOUR <span>GAMING</span></h1>
-    <p>Play exciting browser games directly on Gaming-Rig.</p>
+    <section class="hero" id="home">
 
-    <button class="btn" onclick="goToGames()">EXPLORE GAMES</button>
+        <div class="hero-content">
 
-    <a href="./downloads.html" class="btn download-btn">
-        DOWNLOAD GAMING-RIG APP
-    </a>
-</section>
+            <div class="hero-small">WELCOME TO GAMING-RIG</div>
 
-<section class="games" id="games">
-    <h2 class="section-title">OUR GAME LIBRARY</h2>
+            <h1>
+                LEVEL UP YOUR<br>
+                <span>GAMING</span>
+            </h1>
 
-    <input
-        type="text"
-        id="searchInput"
-        class="search-box"
-        placeholder="Search games..."
-        oninput="searchGames()"
-    >
+            <p>
+                Play exciting browser games directly<br>
+                on Gaming-Rig.
+            </p>
 
-    <div class="game-grid">
+            <button class="btn" onclick="goToGames()">
+                EXPLORE GAMES →
+            </button>
 
-        <div class="game-card" data-name="bloxd bloxd.io">
-            <div class="game-image">BLOXD</div>
-            <div class="game-info">
-                <h3>Bloxd.io</h3>
-                <p>Explore worlds, build and enjoy multiplayer browser gaming.</p>
-                <button class="btn" onclick="playGame('bloxd')">PLAY NOW</button>
-            </div>
-        </div>
-
-        <div class="game-card" data-name="voxiom voxiom.io">
-            <div class="game-image">VOXIOM</div>
-            <div class="game-info">
-                <h3>Voxiom.io</h3>
-                <p>Explore a voxel-based multiplayer browser game.</p>
-                <button class="btn" onclick="playGame('voxiom')">PLAY NOW</button>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- PAPA'S GAMES -->
-
-<section class="games" id="papas">
-
-    <h2 class="section-title">🍔 PAPA'S GAMES</h2>
-
-    <div class="game-grid">
-
-        <div class="game-card" data-name="papas papa's hot doggeria hot doggeria">
-
-            <div class="game-image">
-                <img
-                    src="games/papas-hot-doggeria/papashotdoggeria_400x226.jpg"
-                    alt="Papa's Hot Doggeria"
-                >
-            </div>
-
-            <div class="game-info">
-                <h3>Papa's Hot Doggeria</h3>
-                <p>Take orders, prepare hot dogs and serve your customers!</p>
-                <button class="btn" onclick="playGame('hotdoggeria')">
-                    PLAY NOW
-                </button>
-            </div>
+            <a href="./downloads.html" class="btn download-btn">
+                DOWNLOAD APP
+            </a>
 
         </div>
 
-    </div>
+        <div class="hero-art">
+            <span>🎮</span>
+        </div>
 
-</section>
+    </section>
 
-<section id="about">
-    <h2 class="section-title">ABOUT GAMING-RIG</h2>
-    <p>Gaming-Rig is a browser gaming website. Discover and play games from one place.</p>
-</section>
+    <!-- GAME LIBRARY -->
+
+    <section class="games" id="games">
+
+        <h2 class="section-title">OUR GAME LIBRARY</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="Search games..."
+            oninput="searchGames()"
+        >
+
+        <div class="game-grid">
+
+            <div class="game-card" data-name="bloxd bloxd.io">
+
+                <div class="game-image">
+                    BLOXD
+                </div>
+
+                <div class="game-info">
+                    <h3>Bloxd.io</h3>
+
+                    <p>
+                        Explore worlds, build and enjoy multiplayer
+                        browser gaming.
+                    </p>
+
+                    <button class="btn"
+                            onclick="playGame('bloxd')">
+                        PLAY NOW
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="game-card" data-name="voxiom voxiom.io">
+
+                <div class="game-image">
+                    VOXIOM
+                </div>
+
+                <div class="game-info">
+                    <h3>Voxiom.io</h3>
+
+                    <p>
+                        Explore a voxel-based multiplayer
+                        browser game.
+                    </p>
+
+                    <button class="btn"
+                            onclick="playGame('voxiom')">
+                        PLAY NOW
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PAPA'S GAMES -->
+
+    <section class="games" id="papas">
+
+        <h2 class="section-title">🍔 PAPA'S GAMES</h2>
+
+        <div class="game-grid">
+
+            <div class="game-card"
+                 data-name="papas papa's hot doggeria hot doggeria">
+
+                <div class="game-image">
+
+                    <img
+                        src="games/papas-hot-doggeria/papashotdoggeria_400x226.jpg"
+                        alt="Papa's Hot Doggeria"
+                    >
+
+                </div>
+
+                <div class="game-info">
+
+                    <h3>Papa's Hot Doggeria</h3>
+
+                    <p>
+                        Take orders, prepare hot dogs and serve
+                        your customers!
+                    </p>
+
+                    <button class="btn"
+                            onclick="playGame('hotdoggeria')">
+                        PLAY NOW
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title">ABOUT GAMING-RIG</h2>
+
+        <p>
+            Gaming-Rig is a browser gaming website.
+            Discover and play games from one place.
+        </p>
+
+    </section>
 
 </main>
 
-<!-- GAME PLAYER -->
+<!-- ==============================
+     GAME PLAYER PAGE
+============================== -->
 
 <section id="playerPage">
 
     <div class="player-heading">
+
         <h1 id="playerTitle">GAME</h1>
+
         <p>Enjoy your game on Gaming-Rig</p>
 
-        <div class="player-theme">
-            <select class="theme-select" id="playerThemeSelect"
-                    onchange="setTheme(this.value)" aria-label="Change player theme">
-                <option value="red">🔴 Red Theme</option>
-                <option value="blue">🔵 Blue Theme</option>
-                <option value="purple">🟣 Purple Theme</option>
-                <option value="green">🟢 Green Theme</option>
-            </select>
-        </div>
     </div>
 
     <div class="game-frame" id="gameFrame"></div>
 
     <div class="player-controls">
 
-        <button class="secondary-btn" onclick="goBack()">← BACK</button>
+        <button class="secondary-btn" onclick="goBack()">
+            ← BACK
+        </button>
 
-        <button class="secondary-btn" onclick="reloadGame()">↻ RELOAD</button>
+        <button class="secondary-btn" onclick="reloadGame()">
+            ↻ RELOAD
+        </button>
 
-        <button class="secondary-btn" onclick="fullscreenGame()">⛶ FULLSCREEN</button>
+        <button class="secondary-btn" onclick="fullscreenGame()">
+            ⛶ FULLSCREEN
+        </button>
 
         <button class="secondary-btn" onclick="openOfficialGame()">
             OPEN OFFICIAL GAME
@@ -555,8 +872,13 @@ footer {
     </div>
 
     <p class="game-warning" id="gameWarning">
-        If the game does not load inside the player, use Open Official Game.
+        If the game does not load inside the player,
+        use Open Official Game.
     </p>
+
+    <div class="cursor-status" id="cursorStatus">
+        Cursor lock: OFF | Press ~ to toggle
+    </div>
 
 </section>
 
@@ -570,34 +892,108 @@ footer {
 
 <script>
 
-/* GAME DATABASE */
+/* ==============================
+   THEME SYSTEM
+============================== */
+
+const themes = ["red", "blue", "purple", "green"];
+
+const themeNames = {
+    red:"RED",
+    blue:"BLUE",
+    purple:"PURPLE",
+    green:"GREEN"
+};
+
+function applyTheme(theme) {
+
+    if (!themes.includes(theme)) return;
+
+    if (theme === "purple") {
+        document.documentElement.setAttribute("data-theme", "purple");
+    } else {
+        document.documentElement.setAttribute("data-theme", theme);
+    }
+
+    document.querySelector('meta[name="theme-color"]').content =
+        getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent").trim();
+
+    document.getElementById("themeMenu").classList.remove("open");
+
+    try {
+        localStorage.setItem("gamingRigTheme", theme);
+    } catch (error) {}
+
+}
+
+function toggleThemeMenu() {
+
+    document.getElementById("themeMenu")
+        .classList.toggle("open");
+
+}
+
+document.addEventListener("click", function(event) {
+
+    const area = document.querySelector(".theme-area");
+
+    if (area && !area.contains(event.target)) {
+        document.getElementById("themeMenu")
+            .classList.remove("open");
+    }
+
+});
+
+/* Purple is the default theme */
+
+try {
+
+    const savedTheme = localStorage.getItem("gamingRigTheme");
+
+    if (themes.includes(savedTheme)) {
+        applyTheme(savedTheme);
+    } else {
+        applyTheme("purple");
+    }
+
+} catch (error) {
+    applyTheme("purple");
+}
+
+/* ==============================
+   GAME DATABASE
+============================== */
 
 const games = {
 
     bloxd: {
-        name: "BLOXD.IO",
-        url: "https://bloxd.io/",
-        type: "iframe"
+        name:"BLOXD.IO",
+        url:"https://bloxd.io/",
+        type:"iframe"
     },
 
     voxiom: {
-        name: "VOXIOM.IO",
-        url: "https://voxiom.io/",
-        type: "iframe"
+        name:"VOXIOM.IO",
+        url:"https://voxiom.io/",
+        type:"iframe"
     },
 
     hotdoggeria: {
-        name: "PAPA'S HOT DOGGERIA",
-        url: "games/papas-hot-doggeria/papashotdoggeria.swf",
-        type: "flash"
+        name:"PAPA'S HOT DOGGERIA",
+        url:"games/papas-hot-doggeria/papashotdoggeria.swf",
+        type:"flash"
     }
 
 };
 
 let currentGame = null;
 let gameOpen = false;
+let cursorLocked = false;
 
-/* ELEMENTS */
+/* ==============================
+   ELEMENTS
+============================== */
 
 const homePage = document.getElementById("homePage");
 const playerPage = document.getElementById("playerPage");
@@ -605,77 +1001,9 @@ const mainHeader = document.getElementById("mainHeader");
 const mainFooter = document.getElementById("mainFooter");
 const gameFrame = document.getElementById("gameFrame");
 
-/* THEME SYSTEM */
-
-function setTheme(theme) {
-
-    const allowedThemes = ["red", "blue", "purple", "green"];
-
-    if (!allowedThemes.includes(theme)) {
-        theme = "red";
-    }
-
-    document.body.dataset.theme = theme;
-
-    document.getElementById("themeSelect").value = theme;
-    document.getElementById("playerThemeSelect").value = theme;
-
-    const themeColors = {
-        red: "#e50914",
-        blue: "#087cf0",
-        purple: "#8b35e9",
-        green: "#0aaf62"
-    };
-
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute("content", themeColors[theme]);
-
-    try {
-        localStorage.setItem("gamingRigTheme", theme);
-    } catch (error) {
-        console.log("Theme could not be saved.");
-    }
-
-}
-
-/* LOAD SAVED THEME */
-
-function loadSavedTheme() {
-
-    let savedTheme = "red";
-
-    try {
-        savedTheme = localStorage.getItem("gamingRigTheme") || "red";
-    } catch (error) {
-        console.log("Using default theme.");
-    }
-
-    setTheme(savedTheme);
-
-}
-
-/* AUTOMATIC PLAYER RESIZING */
-
-function resizeGamePlayer() {
-
-    if (!gameOpen) return;
-
-    const width = gameFrame.clientWidth;
-
-    const availableHeight = window.innerHeight * 0.65;
-
-    const aspectHeight = width * 9 / 16;
-
-    const newHeight = Math.max(
-        120,
-        Math.min(aspectHeight, availableHeight, 620)
-    );
-
-    gameFrame.style.height = newHeight + "px";
-
-}
-
-/* OPEN GAME */
+/* ==============================
+   OPEN GAME
+============================== */
 
 function playGame(game) {
 
@@ -684,11 +1012,12 @@ function playGame(game) {
     currentGame = game;
     gameOpen = true;
 
+    unlockCursor();
+
     document.getElementById("playerTitle").textContent =
         games[game].name;
 
     gameFrame.innerHTML = "";
-    gameFrame.style.height = "";
 
     document.getElementById("gameWarning").textContent =
         games[game].type === "flash"
@@ -701,31 +1030,38 @@ function playGame(game) {
     playerPage.style.display = "block";
 
     if (games[game].type === "flash") {
+
         loadFlashGame(games[game].url);
+
     } else {
+
         const iframe = document.createElement("iframe");
 
         iframe.src = games[game].url;
-        iframe.allow = "fullscreen; autoplay; gamepad";
+
+        iframe.allow =
+            "fullscreen; autoplay; gamepad; pointer-lock";
+
         iframe.allowFullscreen = true;
         iframe.title = games[game].name;
 
         gameFrame.appendChild(iframe);
+
     }
 
     history.pushState(
-        {page: "play", game: game},
+        {page:"play", game:game},
         "",
         "#play"
     );
 
-    window.scrollTo(0, 0);
-
-    requestAnimationFrame(resizeGamePlayer);
+    window.scrollTo(0,0);
 
 }
 
-/* RUFFLE FLASH PLAYER */
+/* ==============================
+   RUFFLE FLASH PLAYER
+============================== */
 
 function loadFlashGame(url) {
 
@@ -735,6 +1071,7 @@ function loadFlashGame(url) {
             "<p style='color:white;padding:30px'>Ruffle could not load. Check your internet connection.</p>";
 
         return;
+
     }
 
     try {
@@ -742,14 +1079,14 @@ function loadFlashGame(url) {
         const ruffle = window.RufflePlayer.newest();
 
         window.RufflePlayer.config = {
-            autoplay: "on",
-            unmuteOverlay: "hidden",
-            splashScreen: false,
-            backgroundColor: "#000000",
-            letterbox: "on",
-            quality: "low",
-            scale: "showAll",
-            logLevel: "error"
+            autoplay:"on",
+            unmuteOverlay:"hidden",
+            splashScreen:false,
+            backgroundColor:"#000000",
+            letterbox:"on",
+            quality:"low",
+            scale:"showAll",
+            logLevel:"error"
         };
 
         const player = ruffle.createPlayer();
@@ -773,15 +1110,115 @@ function loadFlashGame(url) {
 
 }
 
-/* BACK BUTTON */
+/* ==============================
+   CURSOR LOCK TOGGLE
+   Press ~ or ` to toggle
+============================== */
+
+function updateCursorStatus() {
+
+    const status = document.getElementById("cursorStatus");
+
+    if (!status) return;
+
+    status.textContent = cursorLocked
+        ? "Cursor lock: ON | Press ~ or Esc to unlock"
+        : "Cursor lock: OFF | Press ~ to toggle";
+
+}
+
+function lockCursor() {
+
+    if (!gameOpen) return;
+
+    const iframe = gameFrame.querySelector("iframe");
+
+    if (!iframe) {
+        updateCursorStatus();
+        return;
+    }
+
+    try {
+
+        const request = iframe.requestPointerLock();
+
+        if (request && request.catch) {
+            request.catch(() => {
+                cursorLocked = false;
+                updateCursorStatus();
+            });
+        }
+
+    } catch (error) {
+
+        cursorLocked = false;
+        updateCursorStatus();
+
+    }
+
+}
+
+function unlockCursor() {
+
+    if (document.pointerLockElement) {
+        document.exitPointerLock();
+    }
+
+    cursorLocked = false;
+    updateCursorStatus();
+
+}
+
+document.addEventListener("pointerlockchange", function() {
+
+    cursorLocked = !!document.pointerLockElement;
+
+    updateCursorStatus();
+
+});
+
+document.addEventListener("pointerlockerror", function() {
+
+    cursorLocked = false;
+    updateCursorStatus();
+
+});
+
+/* Tilde/backtick keyboard shortcut */
+
+document.addEventListener("keydown", function(event) {
+
+    if (!gameOpen) return;
+
+    if (
+        event.code === "Backquote" &&
+        !event.repeat
+    ) {
+
+        event.preventDefault();
+
+        if (document.pointerLockElement) {
+            unlockCursor();
+        } else {
+            lockCursor();
+        }
+
+    }
+
+});
+
+/* ==============================
+   BACK BUTTON
+============================== */
 
 function goBack() {
 
     gameOpen = false;
     currentGame = null;
 
+    unlockCursor();
+
     gameFrame.innerHTML = "";
-    gameFrame.style.height = "";
 
     playerPage.style.display = "none";
     homePage.style.display = "block";
@@ -789,15 +1226,18 @@ function goBack() {
     mainFooter.style.display = "block";
 
     history.pushState(
-        {page: "home"},
+        {page:"home"},
         "",
         location.pathname
     );
 
-    window.scrollTo(0, 0);
+    window.scrollTo(0,0);
+
 }
 
-/* HOME NAVIGATION */
+/* ==============================
+   HOME NAVIGATION
+============================== */
 
 function showHome() {
 
@@ -807,7 +1247,9 @@ function showHome() {
 
 }
 
-/* RELOAD */
+/* ==============================
+   RELOAD GAME
+============================== */
 
 function reloadGame() {
 
@@ -817,7 +1259,9 @@ function reloadGame() {
 
 }
 
-/* FULLSCREEN */
+/* ==============================
+   FULLSCREEN
+============================== */
 
 function fullscreenGame() {
 
@@ -826,12 +1270,18 @@ function fullscreenGame() {
         gameFrame.querySelector("iframe");
 
     if (player && player.requestFullscreen) {
-        player.requestFullscreen();
+
+        player.requestFullscreen().catch(error => {
+            console.log("Fullscreen unavailable:", error);
+        });
+
     }
 
 }
 
-/* OFFICIAL GAME */
+/* ==============================
+   OFFICIAL GAME
+============================== */
 
 function openOfficialGame() {
 
@@ -845,17 +1295,21 @@ function openOfficialGame() {
 
 }
 
-/* SCROLL TO GAMES */
+/* ==============================
+   SCROLL TO GAMES
+============================== */
 
 function goToGames() {
 
     document.getElementById("games").scrollIntoView({
-        behavior: "smooth"
+        behavior:"smooth"
     });
 
 }
 
-/* SEARCH */
+/* ==============================
+   SEARCH GAMES
+============================== */
 
 function searchGames() {
 
@@ -874,27 +1328,9 @@ function searchGames() {
 
 }
 
-/* RESIZE WHEN WINDOW CHANGES */
-
-window.addEventListener("resize", resizeGamePlayer);
-
-window.addEventListener("orientationchange", function() {
-    setTimeout(resizeGamePlayer, 200);
-});
-
-/* RESIZE WHEN PLAYER AREA CHANGES */
-
-if ("ResizeObserver" in window) {
-
-    const playerResizeObserver = new ResizeObserver(function() {
-        resizeGamePlayer();
-    });
-
-    playerResizeObserver.observe(gameFrame);
-
-}
-
-/* BROWSER BACK BUTTON */
+/* ==============================
+   BROWSER BACK BUTTON
+============================== */
 
 window.addEventListener("popstate", function(event) {
 
@@ -907,8 +1343,9 @@ window.addEventListener("popstate", function(event) {
         gameOpen = false;
         currentGame = null;
 
+        unlockCursor();
+
         gameFrame.innerHTML = "";
-        gameFrame.style.height = "";
 
         playerPage.style.display = "none";
         homePage.style.display = "block";
@@ -919,29 +1356,35 @@ window.addEventListener("popstate", function(event) {
 
 });
 
-/* STARTUP */
+/* ==============================
+   PWA SERVICE WORKER
+============================== */
 
-loadSavedTheme();
-
-</script>
-
-<!-- PWA SERVICE WORKER -->
-
-<script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register(
-      "/gaming-rig-4/service-worker.js",
-      { scope: "/gaming-rig-4/" }
-    )
-    .then(registration => {
-      console.log("Service Worker registered:", registration.scope);
-    })
-    .catch(error => {
-      console.error("Registration failed:", error);
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register(
+            "/gaming-rig-4/service-worker.js",
+            {scope:"/gaming-rig-4/"}
+        )
+        .then(registration => {
+            console.log(
+                "Service Worker registered:",
+                registration.scope
+            );
+        })
+        .catch(error => {
+            console.error(
+                "Service Worker registration failed:",
+                error
+            );
+        });
+
     });
-  });
+
 }
+
 </script>
 
 </body>
