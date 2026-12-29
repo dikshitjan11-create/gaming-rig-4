@@ -1,4 +1,4 @@
-\
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,53 +23,101 @@
     box-sizing: border-box;
 }
 
+:root {
+    --accent: #e50914;
+    --accent-light: #ff3030;
+    --accent-glow: rgba(255, 0, 0, .12);
+    --background: #080808;
+    --surface: #111;
+    --card: #151515;
+    --text: #fff;
+    --muted: #aaa;
+}
+
+body[data-theme="blue"] {
+    --accent: #087cf0;
+    --accent-light: #36a0ff;
+    --accent-glow: rgba(0, 120, 255, .15);
+}
+
+body[data-theme="purple"] {
+    --accent: #8b35e9;
+    --accent-light: #b66aff;
+    --accent-glow: rgba(139, 53, 233, .15);
+}
+
+body[data-theme="green"] {
+    --accent: #0aaf62;
+    --accent-light: #35dc8c;
+    --accent-glow: rgba(10, 175, 98, .15);
+}
+
 body {
-    background: #080808;
-    color: white;
+    background: var(--background);
+    color: var(--text);
     font-family: Arial, sans-serif;
+    transition: background .2s, color .2s;
 }
 
 header {
     min-height: 75px;
-    background: #111;
-    border-bottom: 2px solid #e50914;
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 15px 7%;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    color: #ff2525;
+    color: var(--accent-light);
     font-size: 27px;
     font-weight: bold;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
 nav a {
-    color: white;
+    color: var(--text);
     text-decoration: none;
-    margin-left: 25px;
     font-weight: bold;
 }
 
 nav a:hover {
-    color: #ff3030;
+    color: var(--accent-light);
+}
+
+.theme-select {
+    background: #222;
+    color: white;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    padding: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    max-width: 130px;
 }
 
 .hero {
     text-align: center;
     padding: 85px 20px;
-    background: linear-gradient(135deg,#180000,#080808 70%);
+    background: linear-gradient(135deg, var(--accent-glow), #080808 70%);
 }
 
 .hero h1 {
-    font-size: clamp(35px,6vw,65px);
+    font-size: clamp(35px, 6vw, 65px);
     margin-bottom: 15px;
 }
 
 .hero h1 span {
-    color: #ff2525;
+    color: var(--accent-light);
 }
 
 .hero p {
@@ -79,7 +127,7 @@ nav a:hover {
 }
 
 .btn {
-    background: #e50914;
+    background: var(--accent);
     border: none;
     color: white;
     padding: 13px 25px;
@@ -90,7 +138,7 @@ nav a:hover {
 }
 
 .btn:hover {
-    background: #ff3030;
+    background: var(--accent-light);
 }
 
 .download-btn {
@@ -106,7 +154,7 @@ nav a:hover {
 .section-title {
     font-size: 30px;
     margin-bottom: 25px;
-    border-left: 5px solid red;
+    border-left: 5px solid var(--accent);
     padding-left: 12px;
 }
 
@@ -122,14 +170,18 @@ nav a:hover {
     outline: none;
 }
 
+.search-box:focus {
+    border-color: var(--accent);
+}
+
 .game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 25px;
 }
 
 .game-card {
-    background: #151515;
+    background: var(--card);
     border: 1px solid #333;
     border-radius: 10px;
     overflow: hidden;
@@ -138,18 +190,18 @@ nav a:hover {
 
 .game-card:hover {
     transform: translateY(-5px);
-    border-color: red;
+    border-color: var(--accent);
 }
 
 .game-image {
     height: 145px;
-    background: linear-gradient(135deg,#330000,#111);
+    background: linear-gradient(135deg, var(--accent-glow), #111);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 35px;
     font-weight: bold;
-    color: #ff3333;
+    color: var(--accent-light);
     overflow: hidden;
 }
 
@@ -168,7 +220,7 @@ nav a:hover {
 }
 
 .game-info p {
-    color: #aaa;
+    color: var(--muted);
     margin-bottom: 17px;
     font-size: 14px;
     line-height: 1.5;
@@ -183,35 +235,42 @@ nav a:hover {
 #playerPage {
     display: none;
     min-height: 85vh;
-    padding: 25px 15px 45px;
+    padding: 20px 15px 35px;
     text-align: center;
-    background: #080808;
+    background: var(--background);
 }
 
 .player-heading {
-    margin: 15px 0 20px;
+    margin: 10px 0 15px;
 }
 
 .player-heading h1 {
-    color: #ff3030;
+    color: var(--accent-light);
     margin-bottom: 8px;
 }
 
 .player-heading p {
-    color: #aaa;
+    color: var(--muted);
 }
+
+.player-theme {
+    margin-top: 12px;
+}
+
+/* RESPONSIVE GAME FRAME */
 
 .game-frame {
     width: 100%;
     max-width: 1100px;
-    aspect-ratio: 16 / 9;
-    height: auto;
-    margin: 20px auto;
+    height: min(56.25vw, 65vh, 620px);
+    min-height: 160px;
+    margin: 15px auto;
     overflow: hidden;
-    border: 2px solid #ff3030;
+    border: 2px solid var(--accent);
     border-radius: 12px;
     background: #000;
-    box-shadow: 0 0 15px rgba(255,0,0,.12);
+    box-shadow: 0 0 15px var(--accent-glow);
+    transition: height .15s ease, border-color .2s;
 }
 
 .game-frame iframe {
@@ -230,9 +289,10 @@ nav a:hover {
 .player-controls {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 20px;
+    margin-top: 15px;
 }
 
 .secondary-btn {
@@ -246,25 +306,25 @@ nav a:hover {
 }
 
 .secondary-btn:hover {
-    background: #e50914;
-    border-color: #e50914;
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 .game-warning {
     color: #888;
-    margin-top: 20px;
+    margin-top: 18px;
     font-size: 13px;
     line-height: 1.5;
 }
 
 #about {
     padding: 55px 7%;
-    background: #111;
+    background: var(--surface);
     text-align: center;
 }
 
 #about p {
-    color: #aaa;
+    color: var(--muted);
     margin-top: 15px;
     line-height: 1.6;
 }
@@ -273,11 +333,13 @@ footer {
     padding: 25px;
     text-align: center;
     color: #777;
-    background: #080808;
+    background: var(--background);
     border-top: 1px solid #222;
 }
 
-@media(max-width:600px) {
+/* SMALL WINDOW AND MOBILE SUPPORT */
+
+@media (max-width: 600px) {
     header {
         padding: 15px;
         flex-wrap: wrap;
@@ -287,8 +349,11 @@ footer {
         font-size: 21px;
     }
 
+    nav {
+        gap: 10px;
+    }
+
     nav a {
-        margin-left: 10px;
         font-size: 13px;
     }
 
@@ -301,17 +366,54 @@ footer {
     }
 
     #playerPage {
-        padding: 15px 8px 35px;
+        padding: 12px 8px 25px;
     }
 
     .game-frame {
+        height: min(56.25vw, 55vh);
+        min-height: 150px;
         border-radius: 6px;
+    }
+
+    .secondary-btn {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* SHORT WINDOW */
+
+@media (max-height: 500px) {
+    #playerPage {
+        padding-top: 5px;
+    }
+
+    .player-heading {
+        margin: 5px 0;
+    }
+
+    .player-heading h1 {
+        font-size: 20px;
+    }
+
+    .player-heading p {
+        display: none;
+    }
+
+    .game-frame {
+        height: 55vh;
+        min-height: 120px;
+        margin: 8px auto;
+    }
+
+    .player-controls {
+        margin-top: 8px;
     }
 }
 </style>
 </head>
 
-<body>
+<body data-theme="red">
 
 <header id="mainHeader">
     <div class="logo">GAMING-RIG</div>
@@ -321,6 +423,14 @@ footer {
         <a href="#games" onclick="showHome()">Games</a>
         <a href="#papas" onclick="showHome()">Papa's Games</a>
         <a href="#about" onclick="showHome()">About</a>
+
+        <select class="theme-select" id="themeSelect"
+                onchange="setTheme(this.value)" aria-label="Choose theme">
+            <option value="red">Red Theme</option>
+            <option value="blue">Blue Theme</option>
+            <option value="purple">Purple Theme</option>
+            <option value="green">Green Theme</option>
+        </select>
     </nav>
 </header>
 
@@ -332,7 +442,6 @@ footer {
 
     <button class="btn" onclick="goToGames()">EXPLORE GAMES</button>
 
-    <!-- DOWNLOAD APP BUTTON -->
     <a href="./downloads.html" class="btn download-btn">
         DOWNLOAD GAMING-RIG APP
     </a>
@@ -417,6 +526,16 @@ footer {
     <div class="player-heading">
         <h1 id="playerTitle">GAME</h1>
         <p>Enjoy your game on Gaming-Rig</p>
+
+        <div class="player-theme">
+            <select class="theme-select" id="playerThemeSelect"
+                    onchange="setTheme(this.value)" aria-label="Change player theme">
+                <option value="red">🔴 Red Theme</option>
+                <option value="blue">🔵 Blue Theme</option>
+                <option value="purple">🟣 Purple Theme</option>
+                <option value="green">🟢 Green Theme</option>
+            </select>
+        </div>
     </div>
 
     <div class="game-frame" id="gameFrame"></div>
@@ -486,6 +605,76 @@ const mainHeader = document.getElementById("mainHeader");
 const mainFooter = document.getElementById("mainFooter");
 const gameFrame = document.getElementById("gameFrame");
 
+/* THEME SYSTEM */
+
+function setTheme(theme) {
+
+    const allowedThemes = ["red", "blue", "purple", "green"];
+
+    if (!allowedThemes.includes(theme)) {
+        theme = "red";
+    }
+
+    document.body.dataset.theme = theme;
+
+    document.getElementById("themeSelect").value = theme;
+    document.getElementById("playerThemeSelect").value = theme;
+
+    const themeColors = {
+        red: "#e50914",
+        blue: "#087cf0",
+        purple: "#8b35e9",
+        green: "#0aaf62"
+    };
+
+    document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", themeColors[theme]);
+
+    try {
+        localStorage.setItem("gamingRigTheme", theme);
+    } catch (error) {
+        console.log("Theme could not be saved.");
+    }
+
+}
+
+/* LOAD SAVED THEME */
+
+function loadSavedTheme() {
+
+    let savedTheme = "red";
+
+    try {
+        savedTheme = localStorage.getItem("gamingRigTheme") || "red";
+    } catch (error) {
+        console.log("Using default theme.");
+    }
+
+    setTheme(savedTheme);
+
+}
+
+/* AUTOMATIC PLAYER RESIZING */
+
+function resizeGamePlayer() {
+
+    if (!gameOpen) return;
+
+    const width = gameFrame.clientWidth;
+
+    const availableHeight = window.innerHeight * 0.65;
+
+    const aspectHeight = width * 9 / 16;
+
+    const newHeight = Math.max(
+        120,
+        Math.min(aspectHeight, availableHeight, 620)
+    );
+
+    gameFrame.style.height = newHeight + "px";
+
+}
+
 /* OPEN GAME */
 
 function playGame(game) {
@@ -499,6 +688,7 @@ function playGame(game) {
         games[game].name;
 
     gameFrame.innerHTML = "";
+    gameFrame.style.height = "";
 
     document.getElementById("gameWarning").textContent =
         games[game].type === "flash"
@@ -530,6 +720,9 @@ function playGame(game) {
     );
 
     window.scrollTo(0, 0);
+
+    requestAnimationFrame(resizeGamePlayer);
+
 }
 
 /* RUFFLE FLASH PLAYER */
@@ -588,6 +781,7 @@ function goBack() {
     currentGame = null;
 
     gameFrame.innerHTML = "";
+    gameFrame.style.height = "";
 
     playerPage.style.display = "none";
     homePage.style.display = "block";
@@ -680,6 +874,26 @@ function searchGames() {
 
 }
 
+/* RESIZE WHEN WINDOW CHANGES */
+
+window.addEventListener("resize", resizeGamePlayer);
+
+window.addEventListener("orientationchange", function() {
+    setTimeout(resizeGamePlayer, 200);
+});
+
+/* RESIZE WHEN PLAYER AREA CHANGES */
+
+if ("ResizeObserver" in window) {
+
+    const playerResizeObserver = new ResizeObserver(function() {
+        resizeGamePlayer();
+    });
+
+    playerResizeObserver.observe(gameFrame);
+
+}
+
 /* BROWSER BACK BUTTON */
 
 window.addEventListener("popstate", function(event) {
@@ -694,6 +908,7 @@ window.addEventListener("popstate", function(event) {
         currentGame = null;
 
         gameFrame.innerHTML = "";
+        gameFrame.style.height = "";
 
         playerPage.style.display = "none";
         homePage.style.display = "block";
@@ -703,6 +918,10 @@ window.addEventListener("popstate", function(event) {
     }
 
 });
+
+/* STARTUP */
+
+loadSavedTheme();
 
 </script>
 
